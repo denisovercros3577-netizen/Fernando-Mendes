@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fernando Mendes - Personal Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --fm-blue: #1F6F8F;
+      --fm-dark: #0F2A42;
+      --fm-accent: #F6A100;
+      --fm-bg: #F5F7FA;
+      --fm-text: #1C1C1C;
+      --fm-muted: #6B7280;
+      --fm-white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--fm-text);
+      background: var(--fm-bg);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* HEADER */
+    .fm-header {
+      background: var(--fm-dark);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid var(--fm-accent);
+    }
+
+    .fm-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Syne', sans-serif;
+      color: var(--fm-white);
+      text-decoration: none;
+    }
+
+    .fm-logo-badge {
+      width: 38px; height: 38px;
+      background: var(--fm-accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px;
+      color: var(--fm-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .fm-logo-text { font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .fm-logo-sub {
+      font-size: 10px; font-weight: 400;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .fm-nav { display: flex; gap: 28px; align-items: center; }
+
+    .fm-nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .fm-nav a:hover { color: var(--fm-white); }
+
+    .fm-nav .cta-link {
+      background: var(--fm-accent);
+      color: var(--fm-dark) !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* HERO */
+    .fm-hero {
+      background: var(--fm-dark);
+      padding: 80px 2rem 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fm-hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff 0px, #fff 1px,
+        transparent 1px, transparent 40px
+      );
+    }
+
+    .fm-hero-inner { max-width: 760px; position: relative; z-index: 1; }
+
+    .fm-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(246,161,0,0.15);
+      border: 1px solid rgba(246,161,0,0.3);
+      color: var(--fm-accent);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .fm-hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--fm-white);
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .fm-hero h1 span { color: var(--fm-accent); }
+
+    .fm-hero p {
+      font-size: 18px;
+      color: #94a3b8;
+      max-width: 520px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .fm-hero-btns { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      background: var(--fm-accent);
+      color: var(--fm-dark);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--fm-white);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+
+    .fm-hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+
+    .fm-stat-item { display: flex; flex-direction: column; }
+
+    .fm-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--fm-white);
+      line-height: 1;
+    }
+
+    .fm-stat-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* LAYOUT */
+    .fm-section {
+      padding: 72px 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .fm-section-full { padding: 72px 2rem; }
+
+    .fm-section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--fm-blue);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .fm-section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--fm-dark);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .fm-section-sub {
+      font-size: 16px;
+      color: var(--fm-muted);
+      max-width: 540px;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+
+    .fm-section-header { margin-bottom: 48px; }
+
+    /* BENEFITS */
+    .fm-benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .fm-benefit-card {
+      background: var(--fm-white);
+      border-radius: 14px;
+      padding: 28px 24px;
+      border: 1px solid #E8ECF0;
+    }
+
+    .fm-benefit-icon {
+      width: 44px; height: 44px;
+      background: rgba(31,111,143,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    .fm-benefit-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--fm-dark);
+      margin-bottom: 8px;
+    }
+
+    .fm-benefit-card p { font-size: 14px; color: var(--fm-muted); line-height: 1.6; }
+
+    /* PLANS */
+    .fm-plans-bg { background: var(--fm-dark); }
+
+    .fm-plans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .fm-plan-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 36px 30px;
+      position: relative;
+      color: var(--fm-white);
+    }
+
+    .fm-plan-card.featured {
+      background: var(--fm-white);
+      border: 2px solid var(--fm-accent);
+      color: var(--fm-dark);
+    }
+
+    .fm-plan-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--fm-accent);
+      color: var(--fm-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 18px;
+      border-radius: 100px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .fm-plan-days {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--fm-blue);
+      margin-bottom: 8px;
+    }
+
+    .fm-plan-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px;
+      color: var(--fm-white);
+    }
+
+    .fm-plan-card.featured .fm-plan-price { color: var(--fm-dark); }
+
+    .fm-plan-currency {
+      font-size: 20px;
+      font-weight: 500;
+      vertical-align: top;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .fm-plan-period { font-size: 13px; color: #94a3b8; margin-bottom: 28px; }
+    .fm-plan-card.featured .fm-plan-period { color: var(--fm-muted); }
+
+    .fm-plan-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 20px 0; }
+    .fm-plan-card.featured .fm-plan-divider { background: #E8ECF0; }
+
+    .fm-plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .fm-plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.4;
+    }
+
+    .fm-plan-card.featured .fm-plan-features li { color: var(--fm-muted); }
+
+    .fm-check {
+      width: 18px; height: 18px;
+      background: rgba(31,111,143,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .fm-plan-card.featured .fm-check { background: rgba(31,111,143,0.15); }
+
+    .fm-check::after {
+      content: '';
+      width: 6px; height: 4px;
+      border-left: 1.5px solid var(--fm-blue);
+      border-bottom: 1.5px solid var(--fm-blue);
+      transform: rotate(-45deg) translateY(-1px);
+      display: block;
+    }
+
+    .fm-plan-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .fm-plan-btn-outline {
+      background: transparent;
+      color: var(--fm-white);
+      border: 1.5px solid rgba(255,255,255,0.2);
+    }
+
+    .fm-plan-btn-fill { background: var(--fm-accent); color: var(--fm-dark); }
+
+    /* HOW IT WORKS */
+    .fm-steps { display: flex; gap: 0; position: relative; }
+
+    .fm-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 14%; right: 14%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--fm-blue) 0%, var(--fm-accent) 100%);
+      opacity: 0.3;
+    }
+
+    .fm-step { flex: 1; text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+
+    .fm-step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--fm-dark);
+      color: var(--fm-white);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      border: 3px solid var(--fm-blue);
+    }
+
+    .fm-step h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fm-dark);
+      margin-bottom: 8px;
+    }
+
+    .fm-step p { font-size: 13px; color: var(--fm-muted); line-height: 1.55; }
+
+    /* TESTIMONIALS */
+    .fm-testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .fm-testimonial {
+      background: var(--fm-white);
+      border-radius: 14px;
+      padding: 28px 24px;
+      border: 1px solid #E8ECF0;
+    }
+
+    .fm-testimonial-stars { color: var(--fm-accent); font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+
+    .fm-testimonial-text {
+      font-size: 14px;
+      color: var(--fm-text);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .fm-testimonial-author { display: flex; align-items: center; gap: 12px; }
+
+    .fm-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(31,111,143,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fm-blue);
+      flex-shrink: 0;
+    }
+
+    .fm-author-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--fm-dark); }
+    .fm-author-sub { font-size: 12px; color: var(--fm-muted); }
+
+    /* ABOUT */
+    .fm-about-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .fm-about-left {
+      background: var(--fm-dark);
+      border-radius: 18px;
+      padding: 40px 28px;
+      color: var(--fm-white);
+      text-align: center;
+    }
+
+    .fm-about-avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: rgba(246,161,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--fm-accent);
+      margin: 0 auto 20px;
+      border: 3px solid rgba(246,161,0,0.3);
+    }
+
+    .fm-about-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .fm-about-role { font-size: 13px; color: #94a3b8; margin-bottom: 24px; }
+
+    .fm-cert-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    .fm-cert-tag {
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .fm-about-right h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--fm-dark);
+      margin-bottom: 16px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .fm-about-right p {
+      font-size: 15px;
+      color: #4B5563;
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .fm-philosophy {
+      background: rgba(31,111,143,0.07);
+      border-left: 3px solid var(--fm-blue);
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 24px;
+    }
+
+    .fm-philosophy p {
+      font-size: 14px;
+      color: var(--fm-blue);
+      font-style: italic;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    /* CONTACT */
+    .fm-contact-bg { background: var(--fm-dark); }
+
+    .fm-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .fm-contact-left h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--fm-white);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .fm-contact-left p { font-size: 15px; color: #94a3b8; margin-bottom: 32px; font-weight: 300; }
+
+    .fm-whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 15px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .fm-wa-icon {
+      width: 22px; height: 22px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .fm-contact-form { display: flex; flex-direction: column; gap: 14px; }
+
+    .fm-input {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: var(--fm-white);
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      width: 100%;
+    }
+
+    .fm-input::placeholder { color: #64748b; }
+    .fm-input:focus { border-color: rgba(246,161,0,0.5); }
+
+    .fm-input option { background: #1e293b; color: var(--fm-white); }
+
+    .fm-submit-btn {
+      background: var(--fm-accent);
+      color: var(--fm-dark);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* FOOTER */
+    .fm-footer { background: #080F17; padding: 40px 2rem; text-align: center; }
+
+    .fm-footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--fm-white);
+      margin-bottom: 16px;
+    }
+
+    .fm-footer-links { display: flex; justify-content: center; gap: 28px; margin-bottom: 20px; flex-wrap: wrap; }
+
+    .fm-footer-links a { font-size: 13px; color: #64748b; text-decoration: none; }
+    .fm-footer-links a:hover { color: #94a3b8; }
+
+    .fm-footer-copy { font-size: 12px; color: #374151; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .fm-hero h1 { font-size: 34px; }
+      .fm-plans-grid { grid-template-columns: 1fr; }
+      .fm-about-inner { grid-template-columns: 1fr; }
+      .fm-contact-grid { grid-template-columns: 1fr; }
+      .fm-steps { flex-direction: column; align-items: center; gap: 28px; }
+      .fm-steps::before { display: none; }
+      .fm-nav .nav-link { display: none; }
+      .fm-section { padding: 48px 1.25rem; }
+      .fm-section-full { padding: 48px 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="fm-header">
+    <a class="fm-logo" href="#home">
+      <div class="fm-logo-badge">FM</div>
+      <div class="fm-logo-text">
+        Fernando Mendes
+        <span class="fm-logo-sub">Personal Trainer</span>
+      </div>
+    </a>
+    <nav class="fm-nav">
+      <a class="nav-link" href="#home">Início</a>
+      <a class="nav-link" href="#planos">Planos</a>
+      <a class="nav-link" href="#sobre">Sobre</a>
+      <a class="nav-link" href="#depoimentos">Depoimentos</a>
+      <a class="cta-link" href="#contato">Falar no WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="fm-hero" id="home">
+    <div class="fm-hero-bg"></div>
+    <div class="fm-hero-inner">
+      <div class="fm-hero-badge">
+        <span>&#9679;</span> Personal Trainer Dedicado
+      </div>
+      <h1>Treine com quem entende de <span>resultados reais.</span></h1>
+      <p>Acompanhamento personalizado, na academia da sua escolha. Metodologia focada em evolução consistente e segura.</p>
+      <div class="fm-hero-btns">
+        <a class="btn-primary" href="#planos">Ver os planos</a>
+        <a class="btn-outline" href="#sobre">Conhecer o Fernando</a>
+      </div>
+      <div class="fm-hero-stats">
+        <div class="fm-stat-item">
+          <span class="fm-stat-num">200+</span>
+          <span class="fm-stat-label">Alunos atendidos</span>
+        </div>
+        <div class="fm-stat-item">
+          <span class="fm-stat-num">8</span>
+          <span class="fm-stat-label">Anos de experiência</span>
+        </div>
+        <div class="fm-stat-item">
+          <span class="fm-stat-num">98%</span>
+          <span class="fm-stat-label">Taxa de satisfação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <div class="fm-section">
+    <div class="fm-section-header">
+      <div class="fm-section-label">Por que o Fernando</div>
+      <h2 class="fm-section-title">Treino que se adapta à sua vida</h2>
+      <p class="fm-section-sub">Sem fórmulas prontas. Cada aluno tem um plano único, com acompanhamento próximo do início ao resultado.</p>
+    </div>
+    <div class="fm-benefits-grid">
+      <div class="fm-benefit-card">
+        <div class="fm-benefit-icon">🎯</div>
+        <h3>Avaliação inicial completa</h3>
+        <p>Metas definidas juntos, análise de condicionamento e histórico para um plano realmente sob medida.</p>
+      </div>
+      <div class="fm-benefit-card">
+        <div class="fm-benefit-icon">📍</div>
+        <h3>Na academia da sua escolha</h3>
+        <p>Flexibilidade total de local. O treino vai até onde você já está, sem precisar mudar de rotina.</p>
+      </div>
+      <div class="fm-benefit-card">
+        <div class="fm-benefit-icon">📈</div>
+        <h3>Progressão monitorada</h3>
+        <p>Avaliações mensais, registro de evolução e ajustes contínuos para garantir progresso constante.</p>
+      </div>
+      <div class="fm-benefit-card">
+        <div class="fm-benefit-icon">🔒</div>
+        <h3>Técnica e segurança</h3>
+        <p>Execução correta em cada exercício. Treino eficiente que respeita o seu corpo e previne lesões.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANS -->
+  <div class="fm-section-full fm-plans-bg" id="planos">
+    <div class="fm-section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="fm-section-header">
+        <div class="fm-section-label" style="color: #F6A100;">Planos disponíveis</div>
+        <h2 class="fm-section-title" style="color: #fff;">Escolha a frequência ideal para você</h2>
+        <p class="fm-section-sub" style="color: #94a3b8;">Os dois planos incluem o mesmo nível de dedicação e qualidade. A diferença está na frequência e velocidade dos resultados.</p>
+      </div>
+      <div class="fm-plans-grid">
+        <!-- Plano 3x -->
+        <div class="fm-plan-card">
+          <div class="fm-plan-days">3 dias por semana</div>
+          <div class="fm-plan-price"><span class="fm-plan-currency">R$</span>450</div>
+          <div class="fm-plan-period">por mês</div>
+          <div class="fm-plan-divider"></div>
+          <ul class="fm-plan-features">
+            <li><div class="fm-check"></div>3 sessões semanais com o Fernando</li>
+            <li><div class="fm-check"></div>Avaliação inicial de condicionamento</li>
+            <li><div class="fm-check"></div>Treino de força, hipertrofia e mobilidade</li>
+            <li><div class="fm-check"></div>Plano mensal com ajustes contínuos</li>
+            <li><div class="fm-check"></div>Na academia da sua escolha</li>
+            <li><div class="fm-check"></div>Acompanhamento semanal por WhatsApp</li>
+          </ul>
+          <a class="fm-plan-btn fm-plan-btn-outline" href="#contato">Começar com 3x/semana</a>
+        </div>
+        <!-- Plano 6x - Destaque -->
+        <div class="fm-plan-card featured">
+          <div class="fm-plan-badge">&#9733; Recomendado pelo treinador</div>
+          <div class="fm-plan-days">6 dias por semana</div>
+          <div class="fm-plan-price"><span class="fm-plan-currency">R$</span>700</div>
+          <div class="fm-plan-period">por mês</div>
+          <div class="fm-plan-divider"></div>
+          <ul class="fm-plan-features">
+            <li><div class="fm-check"></div>6 sessões semanais com o Fernando</li>
+            <li><div class="fm-check"></div>Força, hipertrofia, core e condicionamento</li>
+            <li><div class="fm-check"></div>Treino de mobilidade e recuperação ativa</li>
+            <li><div class="fm-check"></div>Progressão mais rápida e visível</li>
+            <li><div class="fm-check"></div>Acompanhamento diário de desempenho</li>
+            <li><div class="fm-check"></div>Avaliações mensais detalhadas</li>
+            <li><div class="fm-check"></div>Suporte nutricional básico (opcional)</li>
+          </ul>
+          <a class="fm-plan-btn fm-plan-btn-fill" href="#contato">Quero resultados mais rápidos</a>
+        </div>
+      </div>
+      <p style="text-align: center; color: #64748b; font-size: 13px; margin-top: 28px;">Ambos os planos incluem contrato simples, sem fidelidade longa. Consulta inicial gratuita.</p>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="fm-section">
+    <div class="fm-section-header">
+      <div class="fm-section-label">Como funciona</div>
+      <h2 class="fm-section-title">Da consulta ao resultado</h2>
+      <p class="fm-section-sub">Processo claro e sem complicações para você começar a evoluir o quanto antes.</p>
+    </div>
+    <div class="fm-steps">
+      <div class="fm-step">
+        <div class="fm-step-num">1</div>
+        <h3>Consulta inicial</h3>
+        <p>Online ou presencial. Definimos suas metas e avaliamos seu condicionamento atual.</p>
+      </div>
+      <div class="fm-step">
+        <div class="fm-step-num">2</div>
+        <h3>Escolha do plano</h3>
+        <p>Recomendação personalizada do Fernando. Você escolhe o que faz mais sentido para você.</p>
+      </div>
+      <div class="fm-step">
+        <div class="fm-step-num">3</div>
+        <h3>Início dos treinos</h3>
+        <p>Na academia da sua escolha, com horários flexíveis e planejamento semanal.</p>
+      </div>
+      <div class="fm-step">
+        <div class="fm-step-num">4</div>
+        <h3>Evolução contínua</h3>
+        <p>Avaliações mensais, ajustes no treino e acompanhamento próximo a cada semana.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="fm-section-full" id="depoimentos" style="background: #fff;">
+    <div class="fm-section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="fm-section-header">
+        <div class="fm-section-label">Depoimentos</div>
+        <h2 class="fm-section-title">Quem treina, evolui</h2>
+        <p class="fm-section-sub">Resultados reais de alunos que confiaram no processo e se comprometeram com a evolução.</p>
+      </div>
+      <div class="fm-testimonials">
+        <div class="fm-testimonial">
+          <div class="fm-testimonial-stars">★★★★★</div>
+          <p class="fm-testimonial-text">"Em 3 meses com o Fernando, perdi 8kg e ganhei disposição que não tinha há anos. O diferencial é o acompanhamento real, ele se importa com cada detalhe do treino."</p>
+          <div class="fm-testimonial-author">
+            <div class="fm-avatar">CA</div>
+            <div>
+              <div class="fm-author-name">Carlos Alves</div>
+              <div class="fm-author-sub">Plano 6x · 4 meses</div>
+            </div>
+          </div>
+        </div>
+        <div class="fm-testimonial">
+          <div class="fm-testimonial-stars">★★★★★</div>
+          <p class="fm-testimonial-text">"Treino na academia que já frequentava, sem precisar mudar nada na minha rotina. O Fernando adaptou tudo para o meu horário. Recomendo sem hesitar."</p>
+          <div class="fm-testimonial-author">
+            <div class="fm-avatar">ML</div>
+            <div>
+              <div class="fm-author-name">Marina Lima</div>
+              <div class="fm-author-sub">Plano 3x · 6 meses</div>
+            </div>
+          </div>
+        </div>
+        <div class="fm-testimonial">
+          <div class="fm-testimonial-stars">★★★★★</div>
+          <p class="fm-testimonial-text">"Fui de sedentário a conseguir levantar carga razoável em 5 meses. A técnica que o Fernando ensina faz toda a diferença. Me sinto muito mais seguro nos exercícios."</p>
+          <div class="fm-testimonial-author">
+            <div class="fm-avatar">RS</div>
+            <div>
+              <div class="fm-author-name">Ricardo Silva</div>
+              <div class="fm-author-sub">Plano 6x · 5 meses</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="fm-section" id="sobre">
+    <div class="fm-about-inner">
+      <div class="fm-about-left">
+        <div class="fm-about-avatar">FM</div>
+        <div class="fm-about-name">Fernando Mendes</div>
+        <div class="fm-about-role">Personal Trainer certificado</div>
+        <div class="fm-cert-tags">
+          <span class="fm-cert-tag">CREF</span>
+          <span class="fm-cert-tag">Musculação</span>
+          <span class="fm-cert-tag">Hipertrofia</span>
+          <span class="fm-cert-tag">Mobilidade</span>
+          <span class="fm-cert-tag">Condicionamento</span>
+        </div>
+      </div>
+      <div class="fm-about-right">
+        <div class="fm-section-label">Sobre o treinador</div>
+        <h2>Treino com propósito e metodologia</h2>
+        <p>Formado em Educação Física e com anos de experiência em personal training, Fernando Mendes acredita que resultado consistente vem de um plano bem estruturado, acompanhamento próximo e respeito pelos limites de cada aluno.</p>
+        <p>Trabalha com alunos de diferentes perfis — do iniciante ao atleta recreativo — ajustando volume, intensidade e foco conforme a evolução de cada um. A relação com o aluno vai além do treino: é parceria e comprometimento real com os seus objetivos.</p>
+        <div class="fm-philosophy">
+          <p>"Meu trabalho começa antes do primeiro exercício. Entender quem você é e onde quer chegar é o que torna o treino verdadeiramente eficiente."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="fm-section-full fm-contact-bg" id="contato">
+    <div class="fm-section" style="padding-top: 0; padding-bottom: 0;">
+      <div class="fm-contact-grid">
+        <div class="fm-contact-left">
+          <div class="fm-section-label" style="color: #F6A100;">Contato</div>
+          <h2>Pronto para começar?</h2>
+          <p>Fale diretamente com o Fernando. Tire dúvidas, agende uma consulta inicial gratuita e descubra qual plano é ideal para você.</p>
+          <!-- SUBSTITUA o href pelo link do WhatsApp real: https://wa.me/55SEUNUMERO -->
+          <a class="fm-whatsapp-btn" href="https://wa.me/5511999999999" target="_blank">
+            <div class="fm-wa-icon">W</div>
+            Falar pelo WhatsApp
+          </a>
+        </div>
+        <form class="fm-contact-form" onsubmit="handleSubmit(event)">
+          <input class="fm-input" type="text" placeholder="Seu nome" required />
+          <input class="fm-input" type="email" placeholder="Seu e-mail" required />
+          <input class="fm-input" type="tel" placeholder="Seu WhatsApp" />
+          <select class="fm-input">
+            <option value="">Qual plano te interessa?</option>
+            <option>Plano 3x/semana — R$ 450/mês</option>
+            <option>Plano 6x/semana — R$ 700/mês</option>
+            <option>Ainda não sei, quero uma consulta</option>
+          </select>
+          <textarea class="fm-input" rows="3" placeholder="Mensagem (opcional)..." style="resize: none;"></textarea>
+          <button class="fm-submit-btn" type="submit">Enviar mensagem</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="fm-footer">
+    <div class="fm-footer-logo">FM · Fernando Mendes Personal Trainer</div>
+    <div class="fm-footer-links">
+      <a href="#home">Início</a>
+      <a href="#planos">Planos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+      <a href="#" target="_blank">Instagram</a>
+    </div>
+    <div class="fm-footer-copy">© 2025 Fernando Mendes. Todos os direitos reservados.</div>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.fm-submit-btn');
+      btn.textContent = 'Mensagem enviada! ✓';
+      btn.style.background = '#22c55e';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.textContent = 'Enviar mensagem';
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
